@@ -170,7 +170,7 @@
         <h2>Browse</h2>
         <div class="field-row">
           <div class="field path-input">
-            <label>Folder path</label>
+            <label for="lib-path">Folder path</label>
             <input type="text" id="lib-path" placeholder="C:\Users\you\Music\DJ Tracks" />
           </div>
           <button class="btn icon ghost" id="lib-pick-folder-btn" style="align-self:flex-end;" title="Choose a folder…">
@@ -187,7 +187,7 @@
         <div class="view-subtitle" style="margin-bottom:12px;">Runs hot-cue detection on every audio file in the folder above and writes them all into one Rekordbox XML — no need to open each track individually.</div>
         <div class="field-row">
           <div class="field path-input">
-            <label>Output XML</label>
+            <label for="batch-output-xml">Output XML</label>
             <input type="text" id="batch-output-xml" value="soundwave_output.xml" />
           </div>
           <label class="checkbox-row" style="align-self:flex-end;"><input type="checkbox" id="batch-use-demucs" /> Vocal detection (slower)</label>
@@ -235,7 +235,7 @@
 
         <div id="op-clear-genre-detail" style="display:none; margin-top:6px;">
           <div class="field checkbox-row sub" style="flex-direction:column; align-items:flex-start;">
-            <label style="text-transform:uppercase; font-size:12px; letter-spacing:.04em; color:var(--text-faint);">Folders to clear (comma-separated)</label>
+            <label for="clear-genre-folders" style="text-transform:uppercase; font-size:12px; letter-spacing:.04em; color:var(--text-faint);">Folders to clear (comma-separated)</label>
             <input type="text" id="clear-genre-folders" placeholder="Touse, Pool Party, Partyyyy" style="width:100%; margin-top:4px;" />
           </div>
         </div>
@@ -247,7 +247,7 @@
         <div id="op-lookup-detail" style="display:none; margin-top:6px;">
           <div class="field-row sub" style="margin-left:22px;">
             <div class="field">
-              <label>AcoustID API key</label>
+              <label for="acoustid-key">AcoustID API key</label>
               <input type="password" id="acoustid-key" placeholder="paste key" />
             </div>
             <label class="checkbox-row" style="align-self:flex-end;"><input type="checkbox" id="op-overwrite" /> Overwrite existing tags</label>
@@ -257,7 +257,7 @@
 
         <div class="field-row" style="margin-top:14px;">
           <div class="field">
-            <label>Ignore folders (comma-separated)</label>
+            <label for="ignore-folders">Ignore folders (comma-separated)</label>
             <input type="text" id="ignore-folders" placeholder="rekordbox, iTunes" />
           </div>
           <label class="checkbox-row" style="align-self:flex-end;"><input type="checkbox" id="op-dry-run" checked /> Dry run (preview only)</label>
@@ -288,7 +288,7 @@
       <div class="panel">
         <div class="field-row">
           <div class="field path-input">
-            <label>Track path</label>
+            <label for="an-path">Track path</label>
             <input type="text" id="an-path" placeholder="Click a track in Library, or paste a path" />
           </div>
           <label class="checkbox-row" style="align-self:flex-end;"><input type="checkbox" id="an-use-demucs" /> Vocal detection (slower)</label>
@@ -301,7 +301,7 @@
         <div class="cue-legend" id="an-cue-legend"></div>
 
         <div class="cue-toolbar">
-          <select id="new-cue-label">
+          <select id="new-cue-label" aria-label="New cue label">
             <option>INTRO</option>
             <option>DROP</option>
             <option>BUILD</option>
@@ -311,8 +311,8 @@
             <option>OUTRO16</option>
             <option value="__custom">Custom label…</option>
           </select>
-          <input type="text" id="new-cue-custom-label" placeholder="Label" style="display:none; width:110px;" />
-          <input type="color" id="new-cue-color" value="#ff6400" style="display:none; width:44px; padding:2px; height:30px;" />
+          <input type="text" id="new-cue-custom-label" placeholder="Label" aria-label="Custom cue label" style="display:none; width:110px;" />
+          <input type="color" id="new-cue-color" aria-label="Custom cue color" value="#ff6400" style="display:none; width:44px; padding:2px; height:30px;" />
           <button class="btn" id="add-cue-btn" title="Adds a cue at the current playhead position">+ Add cue at playhead</button>
         </div>
 
@@ -330,7 +330,7 @@
               <div class="transport-time"><span id="an-time-cur">0:00</span> / <span id="an-time-total">0:00</span></div>
               <div class="field-row" style="flex:1; justify-content:flex-end;">
                 <div class="field">
-                  <label>Output XML</label>
+                  <label for="an-output-xml">Output XML</label>
                   <input type="text" id="an-output-xml" value="soundwave_output.xml" style="width:220px;" />
                 </div>
                 <button class="btn primary" id="an-save-cues-btn" style="align-self:flex-end;">Save Cues</button>
@@ -369,13 +369,13 @@
       <div class="panel">
         <div class="field-row">
           <div class="field path-input">
-            <label>Folder or file path</label>
+            <label for="sim-path">Folder or file path</label>
             <input type="text" id="sim-path" placeholder="C:\Users\you\Music\DJ Tracks" />
           </div>
         </div>
         <div class="field-row" style="margin-top:12px;">
           <div class="field">
-            <label>Mode</label>
+            <label for="sim-mode">Mode</label>
             <select id="sim-mode">
               <option value="both">Clusters + Path</option>
               <option value="clusters">Clusters only</option>
@@ -383,15 +383,15 @@
             </select>
           </div>
           <div class="field">
-            <label># Clusters</label>
+            <label for="sim-clusters"># Clusters</label>
             <input type="number" id="sim-clusters" value="6" min="1" max="30" style="width:80px;" />
           </div>
           <div class="field">
-            <label>Seconds analyzed / track</label>
+            <label for="sim-analysis-sec">Seconds analyzed / track</label>
             <input type="number" id="sim-analysis-sec" value="60" min="10" max="240" style="width:100px;" />
           </div>
           <div class="field path-input">
-            <label>Output XML</label>
+            <label for="sim-output">Output XML</label>
             <input type="text" id="sim-output" value="soundwave_output.xml" />
           </div>
           <label class="checkbox-row" style="align-self:flex-end;"><input type="checkbox" id="sim-recompute" /> Recompute (ignore cache)</label>
@@ -423,7 +423,7 @@
       <div class="panel">
         <div class="field-row">
           <div class="field path-input">
-            <label>XML file path</label>
+            <label for="pl-path">XML file path</label>
             <input type="text" id="pl-path" placeholder="soundwave_output.xml" />
           </div>
           <button class="btn primary" id="pl-load-btn" style="align-self:flex-end;">Load</button>
@@ -441,7 +441,7 @@
 
         <div class="field-row">
           <div class="field path-input">
-            <label>Your Soundwave output XML</label>
+            <label for="check-output-xml">Your Soundwave output XML</label>
             <input type="text" id="check-output-xml" placeholder="soundwave_output.xml" />
           </div>
         </div>
@@ -458,7 +458,7 @@
         </div>
         <div class="field-row" id="check-xml-field" style="display:none; margin-top:6px;">
           <div class="field path-input">
-            <label>Rekordbox collection export XML</label>
+            <label for="check-rekordbox-xml">Rekordbox collection export XML</label>
             <input type="text" id="check-rekordbox-xml" placeholder="C:\Users\you\Documents\rekordbox.xml" />
           </div>
         </div>
