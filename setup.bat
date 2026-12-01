@@ -19,7 +19,7 @@ python --version >nul 2>&1
 if %errorlevel% neq 0 (
     echo.
     echo ERROR: Python not found.
-    echo Download Python 3.10+ from https://python.org/downloads
+    echo Download Python 3.11+ from https://python.org/downloads
     echo Make sure to check "Add Python to PATH" during install.
     pause
     exit /b 1

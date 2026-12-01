@@ -2,6 +2,12 @@
 
 Automatically detects drops, builds, lyric sections, and breakdowns in your music library and writes them as hot cues into Rekordbox — saving hours of manual cue-setting before a mix.
 
+**Stack:** Python · librosa (beat/energy/spectral analysis) · Demucs (stem separation for vocals and drums) · scikit-learn (similarity clustering) · FastAPI + vanilla JS local web UI · Rekordbox XML export · pytest (synthetic-audio tests).
+
+![Soundwave web app: the four-stage prep workflow](docs/screenshot.png)
+
+**Quick start (Windows):** run `setup.bat` once, then `run_app.bat` — the app opens at `http://127.0.0.1:8765`.
+
 ---
 
 ## How it works
@@ -59,9 +65,10 @@ Up to 8 hot cues are placed per track (Rekordbox's limit). When more are detecte
 
 ### Requirements
 
-- Python 3.10 or later — [python.org/downloads](https://python.org/downloads)
+- Python 3.11 or later — [python.org/downloads](https://python.org/downloads) (dependencies are pinned in `requirements.txt`; tested on Python 3.14)
 - ~2 GB disk space for PyTorch + Demucs model (downloaded on first use)
-- Windows 10/11
+- Windows 10/11 (the `.bat` launchers and desktop notifications are Windows-only; the CLI and web app are plain Python)
+- Rekordbox 5, 6 or 7 to import the XML. Optional: [`fpcalc`](https://acoustid.org/chromaprint) and a free AcoustID API key for the tag-lookup feature
 
 ### Install
 
@@ -298,20 +305,21 @@ Soundwave/
 │   ├── eval_runner.py       ← runs the evaluation over tracks (`main.py evaluate`)
 │   ├── config.py            ← all tunable thresholds
 │   ├── library.py, lookup.py, lyrics.py, similarity.py
-│   ├── rekordbox/
-│   │   ├── anlz_grid.py     ← reads Rekordbox's own beat grid/phrases (read-only)
-│   │   ├── models.py        ← CuePoint, TrackAnalysis dataclasses
-│   │   └── xml_handler.py   ← Rekordbox XML read/write
-│   └── *.html / *.js / *.css, albums/   ← unrelated legacy Express demo site (see below)
+│   └── rekordbox/
+│       ├── anlz_grid.py     ← reads Rekordbox's own beat grid/phrases (read-only)
+│       ├── models.py        ← CuePoint, TrackAnalysis dataclasses
+│       └── xml_handler.py   ← Rekordbox XML read/write
 ├── webapp/
 │   ├── server.py            ← FastAPI backend (127.0.0.1 only)
 │   └── static/              ← browser UI
 ├── tests/
+├── docs/screenshot.png
 ├── tools/gen_icon.py
 ├── main.py                  ← CLI entry point
 ├── run_app.bat / setup.bat  ← Windows launchers
 ├── requirements.txt
-└── requirements-dev.txt
+├── requirements-dev.txt
+└── LICENSE
 ```
 
 ### Security notes
@@ -319,10 +327,17 @@ Soundwave/
 - The web app has no login: it can read, rename and delete files by path. It binds to `127.0.0.1` only and rejects non-loopback `Host` headers and cross-site requests. Do not change the bind address or expose the port.
 - Your AcoustID key and last-used folder are stored in `~/.soundwave/config.json`, outside the repo. Never commit keys.
 
-### Legacy demo site (`soundwave/*.html`, `app.js`, `playlists.js`)
+---
 
-An older, unrelated Express + MongoDB music demo lives alongside the Python package. It needs `MONGODB_URI` set in the environment (no credentials are stored in the repo) and `npm install` inside `soundwave/`. Its tracks played from `soundwave/Songs/*.mp3`, which are no longer shipped (copyrighted audio); add your own files there if you want the player to work.
+## Limitations
 
-### License
+- **Windows-first.** Only tested on Windows. `setup.bat` / `run_app.bat` are Windows-only; elsewhere, use the manual venv steps and run `python webapp/server.py` or the CLI (untested).
+- **Existing tracks need a remove-and-reimport** in Rekordbox to pick up new hot cues (a Rekordbox limitation, see above).
+- **At most 8 hot cues per track**, Rekordbox's limit.
+- **Detection is heuristic, not ground truth.** Drum-stem drops are the best validated; BUILD is the least (4/9 agreement on a 10-track test). Accuracy figures above come from small samples of electronic/dance tracks, so expect more misses on other genres.
+- **Vocal detection is slow**: Demucs runs at roughly real time per track on CPU and needs a ~2 GB model download on first use.
+- **Best cue placement needs Rekordbox analysis first**; otherwise cues use librosa's beat grid, which can run 20–60 ms late.
 
-No license file is included, so by default all rights are reserved. Add one (for example MIT) if you want others to be able to use the code.
+## License
+
+[MIT](LICENSE).

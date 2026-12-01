@@ -296,7 +296,7 @@ input[type="text"], input[type="number"], input[type="password"], select {
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 select { font-family: var(--font-body); font-weight: 600; cursor: pointer; }
-input::placeholder { color: #4f5766; }
+input::placeholder { color: var(--text-faint); }
 
 input[type="text"]:hover, input[type="number"]:hover, input[type="password"]:hover, select:hover {
   border-color: #000;
