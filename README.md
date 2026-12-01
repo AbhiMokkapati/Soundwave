@@ -4,6 +4,8 @@ Automatically detects drops, builds, lyric sections, and breakdowns in your musi
 
 **Stack:** Python · librosa (beat/energy/spectral analysis) · Demucs (stem separation for vocals and drums) · scikit-learn (similarity clustering) · FastAPI + vanilla JS local web UI · Rekordbox XML export · pytest (synthetic-audio tests).
 
+![Soundwave web app: the four-stage prep workflow](docs/screenshot.png)
+
 **Quick start (Windows):** run `setup.bat` once, then `run_app.bat` — the app opens at `http://127.0.0.1:8765`.
 
 ---
@@ -303,15 +305,15 @@ Soundwave/
 │   ├── eval_runner.py       ← runs the evaluation over tracks (`main.py evaluate`)
 │   ├── config.py            ← all tunable thresholds
 │   ├── library.py, lookup.py, lyrics.py, similarity.py
-│   ├── rekordbox/
-│   │   ├── anlz_grid.py     ← reads Rekordbox's own beat grid/phrases (read-only)
-│   │   ├── models.py        ← CuePoint, TrackAnalysis dataclasses
-│   │   └── xml_handler.py   ← Rekordbox XML read/write
-│   └── *.html / *.js / *.css, albums/   ← unrelated legacy Express demo site (see below)
+│   └── rekordbox/
+│       ├── anlz_grid.py     ← reads Rekordbox's own beat grid/phrases (read-only)
+│       ├── models.py        ← CuePoint, TrackAnalysis dataclasses
+│       └── xml_handler.py   ← Rekordbox XML read/write
 ├── webapp/
 │   ├── server.py            ← FastAPI backend (127.0.0.1 only)
 │   └── static/              ← browser UI
 ├── tests/
+├── docs/screenshot.png
 ├── tools/gen_icon.py
 ├── main.py                  ← CLI entry point
 ├── run_app.bat / setup.bat  ← Windows launchers
@@ -324,10 +326,6 @@ Soundwave/
 
 - The web app has no login: it can read, rename and delete files by path. It binds to `127.0.0.1` only and rejects non-loopback `Host` headers and cross-site requests. Do not change the bind address or expose the port.
 - Your AcoustID key and last-used folder are stored in `~/.soundwave/config.json`, outside the repo. Never commit keys.
-
-### Legacy demo site (`soundwave/*.html`, `app.js`, `playlists.js`)
-
-An older, unrelated Express + MongoDB music demo lives alongside the Python package. It needs `MONGODB_URI` set in the environment (no credentials are stored in the repo) and `npm install` inside `soundwave/`. Its tracks played from `soundwave/Songs/*.mp3`, which are no longer shipped (copyrighted audio); add your own files there if you want the player to work.
 
 ---
 
